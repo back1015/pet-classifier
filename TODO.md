@@ -11,7 +11,7 @@
 ## 1. 설정 — `src/config.py`
 - [ ] 경로: 프로젝트 루트, `data/`, `checkpoints/`, `outputs/`
 - [ ] 장치 `DEVICE`
-- [ ] 데이터 설정: `IMAGE_SIZE`, `MEAN`, `STD`, `TARGET_CLASSES` (노트북 2. 데이터 준비)
+- [ ] 데이터 설정: `IMAGE_SIZE`, `IMAGE_MEAN`, `IMAGE_STD`, `TARGET_CLASSES` (노트북 2. 데이터 준비)
 - [ ] 하이퍼파라미터: `MODEL_NAME="cnn"`, `BATCH_SIZE=32`, `LEARNING_RATE`, `WEIGHT_DECAY`, `NUM_EPOCHS`, `SEED=0`
 - [ ] ✅ `python -c "from src import config; print(config.DEVICE)"`
 

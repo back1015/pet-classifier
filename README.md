@@ -88,7 +88,40 @@ VGG 를 추가할 때 데이터 코드와 학습 코드는 하나도 안 고치�
 
 ---
 
-## 5. 실행 방법
+## 5. 설정값 (`src/config.py`)
+
+실험할 때 고치는 곳은 이 파일 하나입니다. 다른 파일은 `from src import config` 로 불러서 `config.BATCH_SIZE` 처럼 씁니다.
+
+| 구역 | 이름 | 값 | 노트북 출처 / 메모 |
+|---|---|---|---|
+| 경로 | `ROOT_DIR` | `Path(__file__).resolve().parent.parent` | `pet_classifier` 폴더. 파일 위치 기준이라 어디서 실행해도 같음 |
+| | `DATA_DIR` | `ROOT_DIR / "data"` | 노트북 `root="./data"` |
+| | `CHECKPOINT_DIR` | `ROOT_DIR / "checkpoints"` | 가중치 `.pth` 저장 |
+| | `OUTPUT_DIR` | `ROOT_DIR / "outputs"` | 기록 json, 그림 png 저장 |
+| 장치 | `DEVICE` | cuda 되면 cuda, 아니면 cpu | 1. 환경 준비 |
+| 데이터 | `IMAGE_SIZE` | `(128, 128)` | 2. 데이터 준비 `Resize` |
+| | `IMAGE_MEAN` | `(0.485, 0.456, 0.406)` | `Normalize` 평균 (ImageNet) |
+| | `IMAGE_STD` | `(0.229, 0.224, 0.225)` | `Normalize` 표준편차 (ImageNet) |
+| | `TARGET_CLASSES` | 고양이 5종 + 개 5종 | 순서가 그대로 라벨 0~9 |
+| 학습 | `MODEL_NAME` | `"cnn"` | 모델을 갈아 끼우는 스위치 (`"cnn"` / `"vgg"`) |
+| | `BATCH_SIZE` | `32` | DataLoader 셀 |
+| | `LEARNING_RATE` | `0.001` | 5. 학습 Adam `lr` |
+| | `WEIGHT_DECAY` | `0` | CNN 노트북은 미사용. VGG 실험 때 `0.001` |
+| | `NUM_EPOCHS` | `20` | 5. 학습 |
+| | `SEED` | `0` | `torch.manual_seed(0)` |
+
+설정 확인 (`pet_classifier` 폴더에서):
+
+```powershell
+python -c "from src import config; print(config.DEVICE, config.MODEL_NAME, config.WEIGHT_DECAY)"
+# cuda cnn 0 이 나오면 정상
+```
+
+VGG 로 바꿀 때 고치는 값: `MODEL_NAME = "vgg"`, `LEARNING_RATE = 0.0001`, `WEIGHT_DECAY = 0.001`
+
+---
+
+## 6. 실행 방법
 
 ### 다 만들고 나면 무엇을 실행하나요?
 
@@ -126,14 +159,14 @@ python evaluate.py
 
 ---
 
-## 6. 채우는 순서 (추천)
+## 7. 진행 상황 (채우는 순서)
 
-| 순서 | 파일 | 확인 방법 |
-|---|---|---|
-| 1 | `src/config.py` | `python -c "from src import config; print(config.DEVICE)"` |
-| 2 | `src/dataset.py` | 배치 하나 꺼내서 모양이 `(32, 3, 128, 128)` 인지 |
-| 3 | `src/models/layers.py`, `cnn.py`, `__init__.py` | 출력 모양이 `(32, 10)` 인지 |
-| 4 | `src/engine.py`, `src/utils.py` | |
-| 5 | `train.py` | 에폭 1~2 로 줄여서 먼저 끝까지 도는지 |
-| 6 | `src/visualize.py`, `evaluate.py` | 그림이 `outputs/` 에 생기는지 |
-| 7 | `src/models/vgg.py` | `MODEL_NAME = "vgg"` 로 다시 학습 |
+| 순서 | 파일 | 확인 방법 | 상태 |
+|---|---|---|---|
+| 1 | `src/config.py` | `python -c "from src import config; print(config.DEVICE)"` | ✅ 완료 |
+| 2 | `src/dataset.py` | 배치 하나 꺼내서 모양이 `(32, 3, 128, 128)` 인지 | ⬜ |
+| 3 | `src/models/layers.py`, `cnn.py`, `__init__.py` | 출력 모양이 `(32, 10)` 인지 | ⬜ |
+| 4 | `src/engine.py`, `src/utils.py` | | ⬜ |
+| 5 | `train.py` | 에폭 1~2 로 줄여서 먼저 끝까지 도는지 | ⬜ |
+| 6 | `src/visualize.py`, `evaluate.py` | 그림이 `outputs/` 에 생기는지 | ⬜ |
+| 7 | `src/models/vgg.py` | `MODEL_NAME = "vgg"` 로 다시 학습 | ⬜ |
