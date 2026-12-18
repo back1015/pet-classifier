@@ -9,14 +9,41 @@ from pathlib import Path
 import torch
 
 # ── 1. 경로 ──────────────────────────────────────────────
-# TODO: 프로젝트 루트, 데이터 폴더, checkpoints 폴더, outputs 폴더 경로를 Path 로 정하세요.
-#       힌트: Path(__file__).resolve().parent.parent 가 pet_classifier 폴더예요.
+# python -c "from src import config; print(config.ROOT_DIR)"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+CHECKPOINT_DIR = ROOT_DIR / "checkpoints"
+OUTPUT_DIR = ROOT_DIR / "outputs"
 
 # ── 2. 장치 ──────────────────────────────────────────────
-# TODO: cuda 가 되면 cuda, 아니면 cpu (노트북 1. 환경 준비 셀)
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # ── 3. 데이터 설정 ────────────────────────────────────────
-# TODO: IMAGE_SIZE, 정규화 MEAN / STD, 고른 품종 10개 TARGET_CLASSES (노트북 2. 데이터 준비)
+IMAGE_SIZE: tuple[int, int] = (128, 128)
+IMAGE_MEAN: tuple[float, float, float] = (0.485, 0.456, 0.406)
+IMAGE_STD: tuple[float, float, float] = (0.229, 0.224, 0.225)
+TARGET_CLASSES: list[str] = [
+    "Abyssinian",
+    "Bengal",
+    "Persian",
+    "Russian Blue",
+    "Sphynx",
+    "Beagle",
+    "Boxer",
+    "Pomeranian",
+    "Pug",
+    "Samoyed",
+]
 
 # ── 4. 학습 하이퍼파라미터 ─────────────────────────────────
-# TODO: MODEL_NAME("cnn" 또는 "vgg"), BATCH_SIZE, LEARNING_RATE, WEIGHT_DECAY, NUM_EPOCHS, SEED
+# 모델을 갈아 끼우는 스위치
+MODEL_NAME = "cnn"
+BATCH_SIZE = 32
+LEARNING_RATE = 0.001
+WEIGHT_DECAY = 0
+NUM_EPOCHS = 20
+SEED = 0
+
+
+# 실행
+# python -c "from src import config; print(config.DEVICE, config.MODEL_NAME, config.WEIGHT_DECAY)"
