@@ -154,6 +154,15 @@ python train.py
 python evaluate.py
 ```
 
+맥에서는 1)과 2)만 다르고, 3)부터는 같습니다. (맥에는 CUDA 가 없어서 3)은 `False` 가 정상)
+
+```bash
+cd ~/Developer/pet-classifier
+source .venv/bin/activate
+```
+
+맥 가상환경을 처음 만드는 방법은 `CLAUDE.md` 의 "맥과 윈도우 차이"에 있습니다.
+
 - 모델을 바꾸려면 `src/config.py` 의 `MODEL_NAME` 을 `"cnn"` 또는 `"vgg"` 로 바꿉니다.
 - 처음 실행할 때 데이터를 내려받느라 몇 분 걸릴 수 있어요.
 
