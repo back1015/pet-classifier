@@ -98,7 +98,7 @@ VGG 를 추가할 때 데이터 코드와 학습 코드는 하나도 안 고치�
 | | `DATA_DIR` | `ROOT_DIR / "data"` | 노트북 `root="./data"` |
 | | `CHECKPOINT_DIR` | `ROOT_DIR / "checkpoints"` | 가중치 `.pth` 저장 |
 | | `OUTPUT_DIR` | `ROOT_DIR / "outputs"` | 기록 json, 그림 png 저장 |
-| 장치 | `DEVICE` | cuda 되면 cuda, 아니면 cpu | 1. 환경 준비 |
+| 장치 | `DEVICE` | `get_device()` | cuda → mps → cpu 순서로 고름. 윈도우는 `cuda`, 맥은 `mps` |
 | 데이터 | `IMAGE_SIZE` | `(128, 128)` | 2. 데이터 준비 `Resize` |
 | | `IMAGE_MEAN` | `(0.485, 0.456, 0.406)` | `Normalize` 평균 (ImageNet) |
 | | `IMAGE_STD` | `(0.229, 0.224, 0.225)` | `Normalize` 표준편차 (ImageNet) |
@@ -114,7 +114,7 @@ VGG 를 추가할 때 데이터 코드와 학습 코드는 하나도 안 고치�
 
 ```powershell
 python -c "from src import config; print(config.DEVICE, config.MODEL_NAME, config.WEIGHT_DECAY)"
-# cuda cnn 0 이 나오면 정상
+# 윈도우는 cuda cnn 0, 맥은 mps cnn 0 이 나오면 정상
 ```
 
 VGG 로 바꿀 때 고치는 값: `MODEL_NAME = "vgg"`, `LEARNING_RATE = 0.0001`, `WEIGHT_DECAY = 0.001`
@@ -154,7 +154,7 @@ python train.py
 python evaluate.py
 ```
 
-맥에서는 1)과 2)만 다르고, 3)부터는 같습니다. (맥에는 CUDA 가 없어서 3)은 `False` 가 정상)
+맥에서는 1)과 2)만 다르고, 3)부터는 같습니다. (맥에는 CUDA 가 없어서 3)은 `False` 가 정상이고, 대신 `config.DEVICE` 가 `mps` 로 나옵니다)
 
 ```bash
 cd ~/Developer/pet-classifier

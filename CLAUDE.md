@@ -32,8 +32,8 @@
 | 항목 | 윈도우 | 맥 |
 |---|---|---|
 | 프로젝트 폴더 | `C:\bootcamp_data\pet_classifier` | `~/Developer/pet-classifier` |
-| 가상환경 켜기 | `C:\bootcamp_data\.venv\Scripts\activate` | 아직 없음 (2026-12-21 확인). 만든 뒤 `source .venv/bin/activate` |
-| `config.DEVICE` | `cuda` (GPU) | `cpu` (맥에는 CUDA가 없음) |
+| 가상환경 켜기 | `C:\bootcamp_data\.venv\Scripts\activate` | 프로젝트 폴더에서 `source .venv/bin/activate` |
+| `config.DEVICE` | `cuda` (GPU) | `mps` (애플 GPU) |
 | 경로 구분자 | `\` | `/` (코드는 `Path`를 써서 신경 쓰지 않아도 됨) |
 
 맥 가상환경을 처음 만들 때(프로젝트 폴더에서):
@@ -45,20 +45,22 @@ uv pip install torch torchvision matplotlib tqdm
 ```
 
 - 맥에 기본으로 있는 파이썬은 3.9.6입니다. 이 프로젝트의 `Path | None` 타입힌트는 3.10 이상에서만 동작하므로 버전을 지정해서 만듭니다.
-- 맥 GPU(`mps`)를 쓰려면 `config.py`의 `DEVICE` 줄을 바꿔야 합니다. 바꿀지는 사용자가 정합니다.
+- `config.py`의 `get_device()`가 `cuda` → `mps` → `cpu` 순서로 쓸 수 있는 장치를 고릅니다. PC를 옮겨도 코드를 고칠 필요가 없습니다.
+- 같은 시드를 써도 `cuda`와 `mps`의 학습 결과는 조금 다를 수 있습니다.
 - 윈도우에서 DataLoader의 `num_workers`를 1 이상으로 쓰려면 실행 파일에 `if __name__ == "__main__":`이 꼭 있어야 합니다.
 
 ## 5. 진행 상황
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
-| 0 | 환경 준비 | ✅ 윈도우 GPU용 torch 설치 완료 / ⬜ 맥 가상환경 |
-| 1 | `src/config.py` | ✅ 완료 (2026-12-18) |
+| 0 | 환경 준비 | ✅ 완료 (윈도우 GPU용 torch, 맥 `.venv`) |
+| 1 | `src/config.py` | ✅ 완료 (2026-12-18, 맥 GPU 처리 추가 2026-12-21) |
 | 2 | `src/dataset.py` | ⬜ **다음 할 일**: 노트북 "2. 데이터 준비"의 transform, PetSubset, DataLoader 셀 옮기기 |
 | 3~8 | 모델, 학습, 그림, 평가, VGG | ⬜ `TODO.md` 순서대로 |
 
 ## 6. 자주 나는 오류
 
+- **`zsh: command not found: python`** (맥): 가상환경이 꺼져 있는 것입니다. 프로젝트 폴더에서 `source .venv/bin/activate`를 실행합니다.
 - **`ModuleNotFoundError: No module named 'src'`**: 다른 폴더에서 실행한 것입니다. 프로젝트 폴더로 이동한 뒤 실행합니다.
 - **`AttributeError: module 'src.config' has no attribute 'DEVICE'`**: 파일은 찾았지만 그 안에 값이 없습니다. 아직 안 썼거나 저장하지 않은 것입니다.
 
