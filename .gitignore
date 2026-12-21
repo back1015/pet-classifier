@@ -4,3 +4,4 @@ data/
 checkpoints/*.pth
 outputs/
 .DS_Store
+CLAUDE.md
