@@ -4,16 +4,16 @@
 모든 명령은 `C:\bootcamp_data\pet_classifier` 폴더에서, 가상환경을 켠 상태로 실행해요.
 
 ## 0. 환경 준비
-- [ ] torch GPU 설치 마무리
-- [ ] ✅ `python -c "import torch; print(torch.__version__, torch.cuda.is_available())"` → 끝이 `+cu...` 이고 `True`
-- [ ] `tqdm`, `matplotlib` 이 .venv 에 있는지 확인 (`pip list`)
+- [x] torch GPU 설치 마무리
+- [x] ✅ `python -c "import torch; print(torch.__version__, torch.cuda.is_available())"` → 끝이 `+cu...` 이고 `True`
+- [x] `tqdm`, `matplotlib` 이 .venv 에 있는지 확인 (`pip list`)
 
 ## 1. 설정 — `src/config.py`
-- [ ] 경로: 프로젝트 루트, `data/`, `checkpoints/`, `outputs/`
-- [ ] 장치 `DEVICE`
-- [ ] 데이터 설정: `IMAGE_SIZE`, `IMAGE_MEAN`, `IMAGE_STD`, `TARGET_CLASSES` (노트북 2. 데이터 준비)
-- [ ] 하이퍼파라미터: `MODEL_NAME="cnn"`, `BATCH_SIZE=32`, `LEARNING_RATE`, `WEIGHT_DECAY`, `NUM_EPOCHS`, `SEED=0`
-- [ ] ✅ `python -c "from src import config; print(config.DEVICE)"`
+- [x] 경로: 프로젝트 루트, `data/`, `checkpoints/`, `outputs/`
+- [x] 장치 `DEVICE`
+- [x] 데이터 설정: `IMAGE_SIZE`, `IMAGE_MEAN`, `IMAGE_STD`, `TARGET_CLASSES` (노트북 2. 데이터 준비)
+- [x] 하이퍼파라미터: `MODEL_NAME="cnn"`, `BATCH_SIZE=32`, `LEARNING_RATE`, `WEIGHT_DECAY`, `NUM_EPOCHS`, `SEED=0`
+- [x] ✅ `python -c "from src import config; print(config.DEVICE)"`
 
 ## 2. 데이터 — `src/dataset.py`
 - [x] `build_transform()`
