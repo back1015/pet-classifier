@@ -16,10 +16,10 @@
 - [ ] ✅ `python -c "from src import config; print(config.DEVICE)"`
 
 ## 2. 데이터 — `src/dataset.py`
-- [ ] `build_transform()`
-- [ ] `PetSubset` 클래스 3개 메서드
-- [ ] `build_dataloaders()` (학습용만 shuffle)
-- [ ] ✅ 배치 하나 꺼내서 images 모양이 `(32, 3, 128, 128)`
+- [x] `build_transform()`
+- [x] `PetSubset` 클래스 3개 메서드
+- [x] `build_dataloaders()` (학습용만 shuffle)
+- [x] ✅ 배치 하나 꺼내서 images 모양이 `(32, 3, 128, 128)`
       (처음엔 데이터 내려받느라 몇 분 걸림)
 
 ## 3. 모델 — `src/models/`

@@ -86,6 +86,22 @@ VGG 를 추가할 때 데이터 코드와 학습 코드는 하나도 안 고치�
 3. **import 는 `from src.xxx import ...` 형태로 씁니다.**
    그래서 실행은 꼭 `pet_classifier` 폴더 안에서 해야 해요.
 
+### `src/dataset.py` 에서 한 일
+
+| 이름 | 하는 일 | 노트북과 달라진 점 |
+|---|---|---|
+| `build_transform()` | 크기 맞추기 → 텐서 변환 → 정규화 묶음 | 변수 대신 함수로 돌려줌. 숫자는 `config` 값 사용 |
+| `PetSubset` | 37품종 중 10품종만 골라 라벨을 0~9 로 다시 매김 | 품종 목록을 `config.TARGET_CLASSES` 로 넘겨받음 |
+| `build_dataloaders()` | 내려받기 → `PetSubset` → DataLoader 2개 (학습용만 섞기) | 배치 크기는 `config.BATCH_SIZE`. 시드 고정은 여기가 아니라 `train.py` 에서 함 |
+
+- 사진 수: 학습 1000장, 테스트 997장. 배치 크기가 32 라서 둘 다 32묶음입니다.
+- 확인은 `python -m src.dataset` 으로 합니다. `python src/dataset.py` 로 실행하면 `src` 를 찾지 못해요.
+
+**자주 나는 경고 (Pylance).** 실행은 되지만 타입힌트 때문에 뜨는 경고입니다.
+
+- `Dataset` 에서 `class_to_idx` 에 액세스할 수 없음 → 타입힌트를 `base: datasets.OxfordIIITPet` 으로 좁힙니다.
+- `len(train_loader.dataset)` 의 `Sized` 경고 → 줄 끝에 `# pyright: ignore[reportArgumentType]` 를 붙입니다. `len(train_loader)` 로 바꾸면 경고는 없어지지만 **사진 수가 아니라 묶음 수**가 나옵니다.
+
 ---
 
 ## 5. 설정값 (`src/config.py`)
@@ -164,7 +180,7 @@ source .venv/bin/activate
 맥 가상환경을 처음 만드는 방법은 `CLAUDE.md` 의 "맥과 윈도우 차이"에 있습니다.
 
 - 모델을 바꾸려면 `src/config.py` 의 `MODEL_NAME` 을 `"cnn"` 또는 `"vgg"` 로 바꿉니다.
-- 처음 실행할 때 데이터를 내려받느라 몇 분 걸릴 수 있어요.
+- 처음 실행할 때 사진 데이터(압축 파일 약 800MB)를 내려받아요. 인터넷 속도에 따라 20분 넘게 걸릴 수 있고, 다음부터는 받아 둔 파일을 씁니다.
 
 ---
 
@@ -173,7 +189,7 @@ source .venv/bin/activate
 | 순서 | 파일 | 확인 방법 | 상태 |
 |---|---|---|---|
 | 1 | `src/config.py` | `python -c "from src import config; print(config.DEVICE)"` | ✅ 완료 |
-| 2 | `src/dataset.py` | 배치 하나 꺼내서 모양이 `(32, 3, 128, 128)` 인지 | ⬜ |
+| 2 | `src/dataset.py` | `python -m src.dataset` → images 모양이 `(32, 3, 128, 128)` | ✅ 완료 |
 | 3 | `src/models/layers.py`, `cnn.py`, `__init__.py` | 출력 모양이 `(32, 10)` 인지 | ⬜ |
 | 4 | `src/engine.py`, `src/utils.py` | | ⬜ |
 | 5 | `train.py` | 에폭 1~2 로 줄여서 먼저 끝까지 도는지 | ⬜ |

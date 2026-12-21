@@ -55,8 +55,9 @@ uv pip install torch torchvision matplotlib tqdm
 |---|---|---|
 | 0 | 환경 준비 | ✅ 완료 (윈도우 GPU용 torch, 맥 `.venv`) |
 | 1 | `src/config.py` | ✅ 완료 (2026-12-18, 맥 GPU 처리 추가 2026-12-21) |
-| 2 | `src/dataset.py` | ⬜ **다음 할 일**: 노트북 "2. 데이터 준비"의 transform, PetSubset, DataLoader 셀 옮기기 |
-| 3~8 | 모델, 학습, 그림, 평가, VGG | ⬜ `TODO.md` 순서대로 |
+| 2 | `src/dataset.py` | ✅ 완료 (2026-12-21) |
+| 3 | `src/models/` | ⬜ **다음 할 일**: 노트북 "3. 모델"의 `conv_block` → `PetCNN` → `build_model` 순서로 옮기기 |
+| 4~8 | 학습, 그림, 평가, VGG | ⬜ `TODO.md` 순서대로 |
 
 ## 6. 자주 나는 오류
 
