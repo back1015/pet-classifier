@@ -3,3 +3,4 @@ __pycache__/
 data/
 checkpoints/*.pth
 outputs/
+.DS_Store
