@@ -16,7 +16,18 @@ CHECKPOINT_DIR = ROOT_DIR / "checkpoints"
 OUTPUT_DIR = ROOT_DIR / "outputs"
 
 # ── 2. 장치 ──────────────────────────────────────────────
-DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+"""맥과 윈도우는 GPU 설정이 상이하여 설정이 필요함"""
+
+
+def get_device() -> torch.device:
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
+DEVICE = get_device()
 
 # ── 3. 데이터 설정 ────────────────────────────────────────
 IMAGE_SIZE: tuple[int, int] = (128, 128)
@@ -43,7 +54,6 @@ LEARNING_RATE = 0.001
 WEIGHT_DECAY = 0
 NUM_EPOCHS = 20
 SEED = 0
-
 
 # 실행
 # python -c "from src import config; print(config.DEVICE, config.MODEL_NAME, config.WEIGHT_DECAY)"
